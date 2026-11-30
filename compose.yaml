@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:18
+    container_name: pg-db
+    env_file: db.env
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+  pinger:
+    image: pg-pinger:1.0
+    container_name: pinger
+    env_file: pinger.env
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  pgdata:
